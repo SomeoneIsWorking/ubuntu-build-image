@@ -57,4 +57,6 @@ RUN curl -fsSL --retry 5 --retry-all-errors -o /tmp/vulkansdk.tar.xz \
 
 # Consumers mount their checkouts, owned by the host user.
 RUN git config --system --add safe.directory '*'
+# Builds that name the compiler unversioned get Clang 20.
+RUN ln -s /usr/bin/clang-20 /usr/local/bin/clang && ln -s /usr/bin/clang++-20 /usr/local/bin/clang++
 ENV CC=clang-20 CXX=clang++-20 UV_FROZEN=1 PYTHONDONTWRITEBYTECODE=1

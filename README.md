@@ -20,6 +20,6 @@ uv run --no-project python ubuntu_build_image.py --help
 
 Contents: compilers clang-20/lld-20 with libc++ 20 and libstdc++ 12, CMake 3.31, Ninja, uv, glslc, zsync,
 desktop-file-utils, and the X11, Wayland, GL/EGL/Vulkan, audio, udev and D-Bus development headers SDL3
-builds against. `CC`/`CXX` default to clang-20; per-project flags are passed by the consumer at `run`.
+builds against. `CC`/`CXX` default to clang-20, and `clang`/`clang++` name it too; per-project flags are passed by the consumer at `run`.
 
 This repository's code is MIT (`LICENSE`). Built with AI assistance (Claude and other LLMs).
