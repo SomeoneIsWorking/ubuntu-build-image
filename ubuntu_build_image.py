@@ -22,6 +22,8 @@ from pathlib import Path
 CONTAINERFILE = Path(__file__).resolve().with_name("Containerfile")
 IMAGE = "localhost/ubuntu-build"
 ENGINES = ("podman", "docker")
+# The image's ccache is older than the host's, so it keeps a cache of its own.
+COMPILE_CACHE = Path.home() / ".cache" / "ubuntu-build-image" / "ccache"
 
 
 class BuildImageError(RuntimeError):
@@ -47,11 +49,14 @@ def ensure(engine: str) -> str:
 
 
 def run_options(engine: str) -> list[str]:
-    """`run` options that keep the host user's ownership of mounted checkouts."""
+    """`run` options that keep the host user's ownership of mounted checkouts and mount the compile cache."""
+    COMPILE_CACHE.mkdir(parents=True, exist_ok=True)
+    cache = ["-v", f"{COMPILE_CACHE}:{COMPILE_CACHE}", "-e", f"CCACHE_DIR={COMPILE_CACHE}",
+             "-e", f"CCACHE_BASEDIR={Path.home()}", "-e", "CCACHE_NOHASHDIR=1", "-e", "CCACHE_MAXSIZE=15G"]
     if engine == "podman":
         # SELinux labels are left alone instead of relabelling the checkouts.
-        return ["--userns=keep-id", "--security-opt", "label=disable"]
-    return ["--user", f"{os.getuid()}:{os.getgid()}"]
+        return ["--userns=keep-id", "--security-opt", "label=disable", *cache]
+    return ["--user", f"{os.getuid()}:{os.getgid()}", *cache]
 
 
 def main(argv: Sequence[str] | None = None) -> int:

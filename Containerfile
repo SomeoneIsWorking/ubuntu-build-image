@@ -9,7 +9,7 @@ RUN rm -f /etc/apt/apt.conf.d/docker-clean \
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
     apt-get update && apt-get install -y --no-install-recommends \
-        binutils ca-certificates curl desktop-file-utils file git gnupg make ninja-build \
+        binutils ca-certificates ccache curl desktop-file-utils file git gnupg make ninja-build \
         pkg-config python3 xz-utils zsync \
         libc6-dev libstdc++-12-dev libbz2-dev zlib1g-dev libssl-dev \
         libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxfixes-dev \
@@ -60,3 +60,5 @@ RUN git config --system --add safe.directory '*'
 # Builds that name the compiler unversioned get Clang 20.
 RUN ln -s /usr/bin/clang-20 /usr/local/bin/clang && ln -s /usr/bin/clang++-20 /usr/local/bin/clang++
 ENV CC=clang-20 CXX=clang++-20 UV_FROZEN=1 PYTHONDONTWRITEBYTECODE=1
+# Every CMake compile goes through ccache; run_options mounts the cache.
+ENV CMAKE_C_COMPILER_LAUNCHER=ccache CMAKE_CXX_COMPILER_LAUNCHER=ccache
