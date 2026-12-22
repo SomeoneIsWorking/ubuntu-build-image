@@ -10,7 +10,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
     apt-get update && apt-get install -y --no-install-recommends \
         binutils ca-certificates ccache curl desktop-file-utils file git gnupg make ninja-build \
-        pkg-config python3 xz-utils zsync \
+        patch pkg-config python3 xz-utils zsync \
         libc6-dev libstdc++-12-dev libbz2-dev zlib1g-dev libssl-dev \
         libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxfixes-dev \
         libxss-dev libxtst-dev libxkbcommon-dev libwayland-dev wayland-protocols \
