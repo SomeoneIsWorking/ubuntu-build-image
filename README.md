@@ -8,7 +8,9 @@ other Ubuntu-hosted tools in. A package built here needs glibc 2.35 at most, the
   added here, never to a copy of the image.
 - `ubuntu_build_image.py`: the image's tag (`localhost/ubuntu-build:<hash>`, the content hash of the
   Containerfile), `ensure(engine)` to build it when no image carries that tag, and `run_options(engine)`
-  for mounting a checkout with the host user's ownership. Standard library only.
+  for mounting a checkout with the host user's ownership and the compile cache
+  (`~/.cache/ubuntu-build-image/ccache`), which every CMake compile in the image goes through. Standard
+  library only.
 
 A project pins this repository by exact revision like its other shared repositories, imports
 `ubuntu_build_image` from the checkout and runs its build with `ensure(engine)`'s tag. Projects on the
