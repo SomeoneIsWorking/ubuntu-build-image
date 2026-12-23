@@ -16,7 +16,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
         libxss-dev libxtst-dev libxkbcommon-dev libwayland-dev wayland-protocols \
         libdecor-0-dev libegl-dev libgl-dev libglu1-mesa-dev libopengl-dev libvulkan-dev \
         libasound2-dev libpulse-dev libpipewire-0.3-dev libudev-dev libdbus-1-dev \
-        libdrm-dev libgbm-dev libibus-1.0-dev
+        libdrm-dev libgbm-dev libibus-1.0-dev libusb-1.0-0-dev
 
 # Clang 20 and libc++ from apt.llvm.org; the archive key is pinned by sha256.
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
