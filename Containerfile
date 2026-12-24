@@ -67,3 +67,14 @@ ENV CMAKE_C_COMPILER_LAUNCHER=ccache CMAKE_CXX_COMPILER_LAUNCHER=ccache
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
     apt-get update && apt-get install -y --no-install-recommends nasm
+
+# Qt from source and PCSX2 (AVPE).
+RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
+    --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
+    apt-get update && apt-get install -y --no-install-recommends \
+        extra-cmake-modules libaio-dev libcurl4-openssl-dev libevdev-dev libfontconfig-dev libfreetype-dev \
+        libharfbuzz-dev libpcap-dev libx11-xcb-dev libxkbcommon-x11-dev libxcb1-dev libxcb-composite0-dev \
+        libxcb-cursor-dev libxcb-damage0-dev libxcb-glx0-dev libxcb-icccm4-dev libxcb-image0-dev \
+        libxcb-keysyms1-dev libxcb-present-dev libxcb-randr0-dev libxcb-render-util0-dev libxcb-render0-dev \
+        libxcb-shape0-dev libxcb-shm0-dev libxcb-sync-dev libxcb-util-dev libxcb-xfixes0-dev libxcb-xinput-dev \
+        libxcb-xkb-dev
