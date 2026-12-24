@@ -78,3 +78,8 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
         libxcb-keysyms1-dev libxcb-present-dev libxcb-randr0-dev libxcb-render-util0-dev libxcb-render0-dev \
         libxcb-shape0-dev libxcb-shm0-dev libxcb-sync-dev libxcb-util-dev libxcb-xfixes0-dev libxcb-xinput-dev \
         libxcb-xkb-dev
+
+# LLVM's own objcopy, for programs of other processors that are carried inside a build.
+RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
+    --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
+    apt-get update && apt-get install -y --no-install-recommends llvm-20
